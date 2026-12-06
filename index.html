@@ -210,10 +210,13 @@
       </p>
       <div class="cta-row">
         <a id="downloadBtn" class="btn btn-primary"
+           data-gc-event="download-windows-exe"
            href="https://github.com/rabdulkarim/PracticeLab-Beta-Releases/releases/latest/download/Practice.Lab_0.1.0_x64-setup.exe">
           Download for Windows (.exe — 3.69 MB)
         </a>
-        <a class="btn btn-secondary" href="https://forms.gle/ZtpTAArn59Rw38AR8" target="_blank" rel="noopener">
+        <a class="btn btn-secondary"
+           data-gc-event="open-feedback-form"
+           href="https://forms.gle/ZtpTAArn59Rw38AR8" target="_blank" rel="noopener">
           Send Feedback / Bug Report
         </a>
       </div>
@@ -248,7 +251,8 @@
       <h2>Security &amp; File Verification</h2>
       <p style="font-size: 0.92rem; color: var(--muted); margin-bottom: 10px;">
         <strong>VirusTotal Scan:</strong>
-        <a href="https://www.virustotal.com/gui/file/503cae6556e24c0ae791773558e467d985c502f0deabbd697d8bf4d67b347302" target="_blank" rel="noopener">
+        <a data-gc-event="view-virustotal"
+           href="https://www.virustotal.com/gui/file/503cae6556e24c0ae791773558e467d985c502f0deabbd697d8bf4d67b347302" target="_blank" rel="noopener">
           View full report (68/70 clean)
         </a>
         — 2 generic heuristic flags (Arctic Wolf, SecureAge) are standard false positives for unsigned NSIS installers.
@@ -261,7 +265,8 @@
 
     <footer>
       Practice Lab Private Beta &middot;
-      <a href="https://github.com/rabdulkarim/PracticeLab-Beta-Releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
+      <a data-gc-event="open-github-releases"
+         href="https://github.com/rabdulkarim/PracticeLab-Beta-Releases/releases" target="_blank" rel="noopener">GitHub Releases</a>
     </footer>
   </div>
 
@@ -276,7 +281,8 @@
         <li>Click <strong>Run anyway</strong> to complete installation.</li>
       </ol>
       <div class="modal-actions">
-        <a href="https://www.virustotal.com/gui/file/503cae6556e24c0ae791773558e467d985c502f0deabbd697d8bf4d67b347302" target="_blank" rel="noopener" style="font-size: 0.85rem;">
+        <a data-gc-event="view-virustotal-modal"
+           href="https://www.virustotal.com/gui/file/503cae6556e24c0ae791773558e467d985c502f0deabbd697d8bf4d67b347302" target="_blank" rel="noopener" style="font-size: 0.85rem;">
           View VirusTotal (68/70 clean)
         </a>
         <button id="closeModalBtn" class="btn btn-primary" type="button" style="padding: 8px 16px;">Got it</button>
@@ -306,6 +312,22 @@
     modal.addEventListener("click", (e) => {
       if (e.target === modal) modal.classList.remove("open");
     });
+
+    document.querySelectorAll("[data-gc-event]").forEach((el) => {
+      el.addEventListener("click", () => {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: el.getAttribute("data-gc-event"),
+            title: el.textContent.trim(),
+            event: true,
+          });
+        }
+      });
+    });
   </script>
+
+  <!-- GoatCounter Analytics: replace YOUR_CODE with your GoatCounter site code -->
+  <script data-goatcounter="https://practicelab.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
